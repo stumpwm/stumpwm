@@ -83,6 +83,9 @@ Then, in a repl:
  (ql:quickload "dbus")
 ```
 
+You should also install, if you don't already have it, libfixposix, either
+through your package manager (preferred) or by [building it from source](https://github.com/sionescu/libfixposix).
+
 Note: The recommended way to install SBCL is by downloading one of their
 pre-built binaries available in their [web page][sbcl-platform-table] or build
 it from source. Please do _not_ install SBCL using your distributions package
