@@ -46,6 +46,7 @@ hackable desktop experience, look no further.
 * clx
 * cl-ppcre
 * alexandria
+* dbus
 
 The recommended way to install the dependencies is using Quicklisp.
 Follow the instructions at http://www.quicklisp.org/ to install it.
@@ -74,7 +75,11 @@ Then, in a repl:
  (ql:quickload "clx")
  (ql:quickload "cl-ppcre")
  (ql:quickload "alexandria")
+ (ql:quickload "dbus")
 ```
+
+You should also install, if you don't already have it, libfixposix, either
+through your package manager (preferred) or by [building it from source](https://github.com/sionescu/libfixposix).
 
 Note: The recommended way to install SBCL is by downloading one of their
 pre-built binaries available in their [web page][sbcl-platform-table] or build
