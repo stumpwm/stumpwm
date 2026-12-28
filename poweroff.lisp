@@ -36,7 +36,9 @@
 
 (defcommand suspend () ()
   "Suspends the system."
-  #+linux
+  #-stumpwm-dbus
+  (message "D-Bus support is disabled; rebuild from source with --enable-dbus.")
+  #+(and linux stumpwm-dbus)
   (dbus:with-open-bus (bus (dbus:system-server-addresses))
     (cond
       ((find "org.freedesktop.login1" (dbus:list-names bus) :test #'string=)
@@ -51,7 +53,7 @@
              (message "^1ERROR:~%Suspend is not available on your system.^*"))))
       (t
        (message "^1ERROR:~%Suspend is not available on your system.^*"))))
-  #+bsd
+  #+(and bsd stumpwm-dbus)
   (dbus:with-open-bus (bus (dbus:system-server-addresses))
     (if (find "org.freedesktop.ConsoleKit" (dbus:list-names bus) :test #'string=)
         (dbus:with-introspected-object (login bus "/org/freedesktop/ConsoleKit/Manager" "org.freedesktop.ConsoleKit")
@@ -62,7 +64,9 @@
 
 (defcommand hibernate () ()
   "Hibernates the system."
-  #+linux
+  #-stumpwm-dbus
+  (message "D-Bus support is disabled; rebuild from source with --enable-dbus.")
+  #+(and linux stumpwm-dbus)
   (dbus:with-open-bus (bus (dbus:system-server-addresses))
     (cond
       ((find "org.freedesktop.login1" (dbus:list-names bus) :test #'string=)
@@ -79,7 +83,7 @@
              (message "^1ERROR:~%Hibernate is not available on your system.^*"))))
       (t
        (message "^1ERROR:~%Hibernate is not available on your system.^*"))))
-  #+bsd
+  #+(and bsd stumpwm-dbus)
   (dbus:with-open-bus (bus (dbus:system-server-addresses))
     (if (find "org.freedesktop.ConsoleKit" (dbus:list-names bus) :test #'string=)
         (dbus:with-introspected-object (login bus "/org/freedesktop/ConsoleKit/Manager" "org.freedesktop.ConsoleKit")

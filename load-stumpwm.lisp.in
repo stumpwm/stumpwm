@@ -4,6 +4,10 @@
 (error "This lisp implementation is not supported.")
 
 (require 'asdf)
+;; ensure we don't depend on dbus by default
+(setf *features* (remove :stumpwm-dbus *features*))
+(when @DBUS_SUPPORT@
+  (pushnew :stumpwm-dbus *features*))
 
 (asdf:load-asd #p"@STUMPWM_ASDF_DIR@/stumpwm.asd")
 (asdf:load-system "stumpwm")

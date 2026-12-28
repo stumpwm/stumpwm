@@ -28,6 +28,17 @@ AC_ARG_ENABLE(reproducible,
               REPRODUCIBLE="t",
               REPRODUCIBLE="nil")
 
+AC_ARG_ENABLE([dbus],
+                [AS_HELP_STRING([--enable-dbus], [enable D-Bus power management (default: no)])],
+                [enable_dbus=$enableval],
+                [enable_dbus=no])
+AS_CASE([$enable_dbus],
+        [yes], [DBUS_SUPPORT=t],
+        [no], [DBUS_SUPPORT=nil],
+        [AC_MSG_ERROR([--enable-dbus accepts only yes or no])])
+
+AC_SUBST([DBUS_SUPPORT])
+
 STUMPWM_ASDF_DIR="`pwd`"
 
 if test -x "$SBCL_PATH"; then

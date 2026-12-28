@@ -18,7 +18,7 @@
                #:sb-posix
                #:sb-introspect
                #:dynamic-mixins-swm
-               #:dbus)
+               #+stumpwm-dbus #:dbus)
   :components ((:file "package")
                (:file "debug")
                (:file "primitives")
@@ -65,10 +65,10 @@
                (:file "manual")
                (:file "minor-modes")
                (:file "replace-class")
+               (:file "poweroff")
                ;; keep this last so it always gets recompiled if
                ;; anything changes
-               (:file "version")
-               (:file "poweroff"))
+               (:file "version"))
   :in-order-to ((test-op (test-op "stumpwm/tests"))))
 
 (defsystem "stumpwm/build"

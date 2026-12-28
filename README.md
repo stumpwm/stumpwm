@@ -46,11 +46,11 @@ hackable desktop experience, look no further.
 * clx
 * cl-ppcre
 * alexandria
-* dbus
+* (optional) dbus
 
 On an ubuntu box, you may want to install these:
 ```
-sudo apt install build-essential autoconf git bzip2 make libfixposix3 libfixposix-dev
+sudo apt install build-essential autoconf git bzip2 make
 ```
 
 The recommended way to install the dependencies is using Quicklisp.
@@ -80,11 +80,8 @@ Then, in a repl:
  (ql:quickload "clx")
  (ql:quickload "cl-ppcre")
  (ql:quickload "alexandria")
- (ql:quickload "dbus")
 ```
 
-You should also install, if you don't already have it, libfixposix, either
-through your package manager (preferred) or by [building it from source](https://github.com/sionescu/libfixposix).
 
 Note: The recommended way to install SBCL is by downloading one of their
 pre-built binaries available in their [web page][sbcl-platform-table] or build
@@ -133,7 +130,17 @@ Now that you have a binary, call it from your ~/.xinitrc file:
 Hopefully that will put you in X running stumpwm! See [StartUp on the
 wiki](https://github.com/sabetts/stumpwm/wiki/StartUp) for more
 examples.
-
+# D-Bus support
+If you'd like to have suspend and hibernate commands work, D-Bus must
+be enabled.  This should work on Linux and BSD.  Here's what you need
+to add to the above recipe to enable D-Bus support:
+```
+ sudo apt install libfixposix3 libfixposix-dev
+ sbcl --eval '(ql:quickload "dbus")' --quit
+ ./configure --enable-dbus
+```
+The above assumes ubuntu/debian.  Use your system's package manager or
+build from source depending on your preference. 
 # Contributing
 
 Pull requests are always welcome! Here are some guidelines to ensure
