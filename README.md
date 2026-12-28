@@ -46,6 +46,12 @@ hackable desktop experience, look no further.
 * clx
 * cl-ppcre
 * alexandria
+* dbus
+
+On an ubuntu box, you may want to install these:
+```
+sudo apt install build-essential autoconf git bzip2 make libfixposix3 libfixposix-dev
+```
 
 The recommended way to install the dependencies is using Quicklisp.
 Follow the instructions at http://www.quicklisp.org/ to install it.
@@ -74,6 +80,7 @@ Then, in a repl:
  (ql:quickload "clx")
  (ql:quickload "cl-ppcre")
  (ql:quickload "alexandria")
+ (ql:quickload "dbus")
 ```
 
 Note: The recommended way to install SBCL is by downloading one of their
