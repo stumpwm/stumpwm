@@ -140,7 +140,7 @@ to add to the above recipe to enable D-Bus support:
  ./configure --enable-dbus
 ```
 The above assumes ubuntu/debian.  Use your system's package manager or
-build from source depending on your preference. 
+build from source depending on your preference.
 # Contributing
 
 Pull requests are always welcome! Here are some guidelines to ensure

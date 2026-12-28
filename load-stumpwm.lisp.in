@@ -10,4 +10,4 @@
   (pushnew :stumpwm-dbus *features*))
 
 (asdf:load-asd #p"@STUMPWM_ASDF_DIR@/stumpwm.asd")
-(asdf:load-system "stumpwm")
+(asdf:load-system "stumpwm" :force t)
