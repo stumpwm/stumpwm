@@ -36,7 +36,7 @@
 
 (defcommand suspend () ()
   "Suspends the system."
-  #-stumpwm-dbus
+  #-(or openbsd stumpwm-dbus)
   (message "D-Bus support is disabled; rebuild from source with --enable-dbus.")
   #+(and linux stumpwm-dbus)
   (dbus:with-open-bus (bus (dbus:system-server-addresses))
@@ -66,7 +66,7 @@
 
 (defcommand hibernate () ()
   "Hibernates the system."
-  #-stumpwm-dbus
+  #-(or openbsd stumpwm-dbus)
   (message "D-Bus support is disabled; rebuild from source with --enable-dbus.")
   #+(and linux stumpwm-dbus)
   (dbus:with-open-bus (bus (dbus:system-server-addresses))
